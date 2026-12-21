@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="WordPress All the Content Changes">
+<ruleset name="WordPress Shore Content Tweaks">
   <description>WordPress coding standards for plugin sources.</description>
   <rule ref="WordPress" />
   <rule ref="WordPress-Extra" />

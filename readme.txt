@@ -1,10 +1,10 @@
-=== All the Content Changes ===
+=== Shore Content Tweaks ===
 Contributors: addshore
 Tags: find, replace, regex, content, migration
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Unlimited content find/replace rules with regex support, Wikimedia thumbnail rew
 
 == Description ==
 
-All the Content Changes provides:
+Shore Content Tweaks provides:
 
 * Unlimited rule-based find/replace for post content.
 * Plain text or regex matching.
@@ -24,7 +24,7 @@ All the Content Changes provides:
 
 1. Upload the plugin folder to `/wp-content/plugins/` or install via the Plugins screen.
 2. Activate the plugin.
-3. Open **Tools → All the Content Changes**.
+3. Open **Tools → Shore Content Tweaks**.
 4. Add custom rules and/or click **Install Wikimedia Preset Rule**.
 5. Save settings.
 6. (Optional) Use the migration section to preview and apply DB rewrites.
@@ -36,11 +36,11 @@ The repository includes a local container setup in `docker-compose.yml`.
 1. Start services:
 `docker compose up -d db wordpress`
 2. Install WordPress (first run only):
-`docker compose run --rm wpcli core install --url=http://localhost:8080 --title='All the Content Changes Dev' --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email`
+`docker compose run --rm wpcli core install --url=http://localhost:8080 --title='Shore Content Tweaks Dev' --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email`
 3. Activate this plugin:
-`docker compose run --rm wpcli plugin activate all-the-content-changes/all-the-content-changes.php --url=http://localhost:8080`
+`docker compose run --rm wpcli plugin activate shore-content-tweaks/shore-content-tweaks.php --url=http://localhost:8080`
 4. Validate it is active and loaded:
-`docker compose run --rm wpcli plugin is-active all-the-content-changes/all-the-content-changes.php --url=http://localhost:8080`
+`docker compose run --rm wpcli plugin is-active shore-content-tweaks/shore-content-tweaks.php --url=http://localhost:8080`
 `docker compose run --rm wpcli eval 'echo class_exists("WCFR_Plugin") ? "WCFR_Plugin loaded" : "WCFR_Plugin missing";' --url=http://localhost:8080`
 
 Use `http://localhost:8080` for the frontend and `http://localhost:8080/wp-admin` for admin.
@@ -65,6 +65,9 @@ Yes. Each applied migration run stores snapshots and can be rolled back from the
 
 == Changelog ==
 
+= 0.1.1 =
+* Renamed to Shore Content Tweaks and updated plugin metadata.
+
 = 0.1.0 =
 * Initial release.
 * Unlimited rules with regex/plain modes.
@@ -72,6 +75,9 @@ Yes. Each applied migration run stores snapshots and can be rolled back from the
 * Migration preview, apply, and rollback.
 
 == Upgrade Notice ==
+
+= 0.1.1 =
+Renamed to Shore Content Tweaks; existing rule and migration settings are preserved. Deactivate the old plugin before installing this renamed package. Do not uninstall the old plugin, as uninstalling deletes its stored settings.
 
 = 0.1.0 =
 Initial release.
